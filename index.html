@@ -3,18 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
   <title>WeatherWise | Weather Forecasting App</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="weatherwise-icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="header">
     <div class="container header-inner">
-      <div class="logo">Weather<span>Wise</span></div>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-        <span class="theme-icon">🌙</span>
-      </button>
+      <h1 class="logo">Weather<span>Wise</span></h1>
+      <div class="header-actions">
+        <button type="button" class="install-toggle" id="installAppBtn" hidden>Install app</button>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
     </div>
   </header>
+
+  <p class="connection-status" id="connectionStatus" role="status" aria-live="polite" hidden></p>
 
   <main class="container">
     <section class="search-card">
@@ -40,7 +48,7 @@
     </section>
 
     <!-- Loading -->
-    <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader" id="loader" role="status" aria-live="polite" hidden>
       <div class="spinner"></div>
       <span id="loaderText">Loading weather...</span>
     </div>
@@ -57,6 +65,14 @@
         <h2 id="cityName" class="city-name">City</h2>
         <time id="cityDate" class="city-date"></time>
       </div>
+      <div class="weather-actions">
+        <button type="button" class="secondary-btn" id="checkCurrentAlerts" aria-label="Check severe weather alerts for this location">Check alerts</button>
+        <button type="button" class="secondary-btn" id="shareWeatherBtn">Share weather</button>
+        <button type="button" class="secondary-btn" id="copyWeatherLinkBtn" hidden>Copy link</button>
+      </div>
+      <label class="sr-only" for="shareWeatherUrl">Shareable weather link</label>
+      <input id="shareWeatherUrl" class="share-url" type="url" readonly hidden />
+      <p id="shareStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
       <div class="weather-main">
         <div class="temp-display">
           <span id="tempValue" class="temp">--</span>
@@ -88,13 +104,23 @@
       </div>
       <div class="unit-toggle-row">
         <label class="unit-switch">
-          <input type="checkbox" id="unitToggle" />
+          <input type="checkbox" id="unitToggle" aria-label="Display temperatures in Fahrenheit" />
           <span class="unit-slider"></span>
           <span class="unit-text">°C / °F</span>
         </label>
       </div>
     </section>
 
+    <section class="alerts-card" id="alertsCard" aria-labelledby="alertsHeading" hidden>
+      <div class="card-header">
+        <h2 id="alertsHeading">Weather Alerts</h2>
+        <button type="button" id="dismissAlertsBtn" class="clear-btn" aria-label="Dismiss weather alerts">Dismiss</button>
+      </div>
+      <p id="alertsStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+      <ul class="alerts-list" id="alertsList"></ul>
+    </section>
+
+    <p class="forecast-status" id="forecastStatus" role="status" aria-live="polite" aria-atomic="true" hidden></p>
     <!-- 5-Day Forecast -->
     <section class="forecast-card" id="forecastCard" hidden>
       <div class="card-header">
@@ -105,15 +131,22 @@
       </div>
     </section>
 
+    <section class="map-card" id="mapCard" aria-labelledby="mapHeading" hidden>
+      <div class="card-header">
+        <h2 id="mapHeading">Location Map</h2>
+        <a id="openMapLink" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
+      </div>
+      <button type="button" id="loadMapBtn" class="secondary-btn">Load map from OpenStreetMap</button>
+      <iframe id="weatherMap" title="Map of the selected weather location" loading="lazy" referrerpolicy="no-referrer" hidden></iframe>
+    </section>
+
     <!-- Favorites -->
     <section class="favorites-card" id="favoritesCard" hidden>
       <div class="card-header">
         <h2>Saved Locations</h2>
-        <button id="clearFavs" class="clear-btn" aria-label="Clear all favorites">Clear</button>
+        <button type="button" id="clearFavs" class="clear-btn" aria-label="Clear all saved locations">Clear</button>
       </div>
-      <div class="fav-list" id="favList">
-        <!-- favorite chips injected here -->
-      </div>
+      <ul class="fav-list" id="favList"><!-- favorite locations injected here --></ul>
     </section>
   </main>
 
