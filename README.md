@@ -2,7 +2,7 @@
 
 A responsive single-page weather forecasting application built for the **CS 555 / SSW 555 Agile Methods Scrum Simulation Project**.
 
-## Features (Sprints 1–2)
+## Features (Sprints 1–4)
 - Search weather by city name
 - Current conditions: temperature, feels-like, humidity, wind, condition icon
 - °C / °F unit toggle (persisted)
@@ -10,6 +10,11 @@ A responsive single-page weather forecasting application built for the **CS 555 
 - "Use my location" via browser geolocation
 - Save up to 5 favorite cities (persisted in localStorage)
 - Light / dark theme toggle (persisted)
+- Official National Weather Service active alerts for U.S. locations
+- Installable PWA and cached app shell with coordinate-free last-known weather
+- User-initiated OpenStreetMap embed for the selected location
+- Shareable city/unit links with native share and copy fallbacks
+- Timeout handling and reliable unit rerendering for current and forecast values
 - Loading spinner & friendly error states
 - Mobile-first responsive design
 
@@ -22,15 +27,16 @@ A responsive single-page weather forecasting application built for the **CS 555 
 ## Getting Started
 
 1. Clone or download this folder.
-2. Sign up for a free OpenWeatherMap API key: https://home.openweathermap.org/api_keys
-3. Open `config.js` and replace `YOUR_OPENWEATHERMAP_API_KEY_HERE` with your key.
-4. Open `index.html` in your browser.
+2. Sign up for an OpenWeatherMap API key: https://home.openweathermap.org/api_keys
+3. Configure the API key in `config.js` (do not commit real credentials).
+4. Serve this folder from localhost or HTTPS, for example: `python3 -m http.server 8000 --bind 127.0.0.1`.
+5. Open `http://127.0.0.1:8000/` in your browser.
 
-No build step or server required — open `index.html` directly or serve with any static server (e.g., VS Code Live Server).
+No build step is required. The service worker and install flow require localhost or HTTPS; opening the HTML file directly does not enable PWA/offline-shell behavior. Live weather and alerts require network access and the relevant providers.
 
 ## Project Structure
 ```
-Weather Report/
+WeatherWise/
 ├── index.html      # App shell (semantic, ARIA)
 ├── style.css       # Design system, light/dark themes, responsive
 ├── app.js          # App logic (API, geolocation, favorites, units, theme)
@@ -39,11 +45,14 @@ Weather Report/
 ├── ROADMAP.md      # Product roadmap
 ├── SPRINT_1.md     # Sprint 1 backlog & tasks
 ├── SPRINT_2.md     # Sprint 2 backlog & tasks
-└── REPORT.md       # First Scrum report (Sprints 1–2)
+├── SPRINT_3.md     # Sprint 3 backlog & tasks
+├── SPRINT_4.md     # Sprint 4 backlog & tasks
+├── REPORT.md       # First Scrum report (Sprints 1–2)
+└── REPORT_2.md     # Second Scrum report (Sprints 3–4)
 ```
 
 ## Scrum Artifacts
-See `REPORT.md` for the first report covering Sprints 1 and 2, including the Product Backlog, Sprint Backlogs, burndown data, Kanban board, sprint reviews, retrospectives, and challenges.
+See `REPORT.md` for Sprints 1–2 and `REPORT_2.md` for Sprints 3–4, including the updated Product Backlog, sprint backlogs, burndown charts, Kanban board, sprint reviews, retrospectives, and demo instructions. Run automated regression tests with `node --test`.
 
 ## License
 Student project — educational use only.
